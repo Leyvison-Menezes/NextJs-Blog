@@ -42,7 +42,7 @@ export const HeroSection = () => {
                 <div className="relative h-80 hidden order-first md:h-full md:order-last md:flex lg:flex items-center justify-center">
                     <Image src={'/hero-section.svg'} 
                     alt="ícones de ilustração"
-                    width={200} height={400} className="h-full w-auto object-contain"/>                        
+                    width={200} height={400} className="h-full w-auto object-contain" priority/>                        
                 </div>
             </div>
         </section>

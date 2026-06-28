@@ -1,3 +1,4 @@
+import { CallToAction } from "@/templates/landing-page/sections"
 import { Footer } from "./footer"
 import { Header } from "./header"
 
@@ -13,6 +14,8 @@ export const Layout = ({ children }: LayoutProps) => {
             <main className="flex flex-col flex-1 mt-10 mb-12">
                 {children}
             </main>
+
+            <CallToAction />
 
             <Footer />
         </div>

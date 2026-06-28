@@ -1,3 +1,4 @@
+import { withContentCollections } from "@content-collections/next";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
@@ -7,4 +8,4 @@ const nextConfig: NextConfig = {
    allowedDevOrigins: ['192.168.0.6'],
 };
 
-export default nextConfig;
+export default withContentCollections(nextConfig);
