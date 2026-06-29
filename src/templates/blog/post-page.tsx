@@ -12,12 +12,9 @@ import { Avatar } from "@/components/avatar";
 import { Markdown } from "@/components/markdown";
 
 export type PostPageProps = {
-  post: SerializedPost
+  post: Post
 }
 
-export type SerializedPost = Omit<Post, "date"> & {
-  date: string;
-};
 
 export const PostPage = ({ post }: PostPageProps) => {
 
@@ -26,7 +23,7 @@ export const PostPage = ({ post }: PostPageProps) => {
   }
 
   return (
-    <main className="mt-32 text-gray-100">
+    <main className="max-w-200 mx-auto my-20 text-gray-100">
       <div className="container space-y-12 px-4 md:px-8">
         <Breadcrumb>
           <BreadcrumbList>
@@ -44,7 +41,7 @@ export const PostPage = ({ post }: PostPageProps) => {
           </BreadcrumbList>
         </Breadcrumb>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-6 lg:gap-12">
+        <div className="">
           <article className="bg-gray-600 rounded-lg overflow-hidden border border-gray-400">
             <figure className="relative aspect-video w-full overflow-hidden rounded-lg">
               <Image
@@ -55,8 +52,8 @@ export const PostPage = ({ post }: PostPageProps) => {
               />
             </figure>
 
-            <header className="p-4 md:p-6 lg:p-12 pb-0 mt-4 md:mt-8">
-              <h1 className="mb-8 text-balance text-heading-lg md:text-heading-xl lg:text-heading-xl">
+            <header className="p-4 pb-6 md:p-6 lg:p-12 mt-4 md:mt-8">
+              <h1 className="mb-8 text-heading-lg md:text-heading-xl lg:text-heading-xl">
                 {post.title}
               </h1>
 
@@ -66,9 +63,9 @@ export const PostPage = ({ post }: PostPageProps) => {
                   <Avatar.Title> {post.author.name} </Avatar.Title>
                   <Avatar.Description>
                     Publicado em{" "}
-                    <time dateTime={post.date}>
+                    <time dateTime={post.date.toISOString()}>
                       {" "}
-                      {new Date(post.date).toLocaleDateString("pt-BR")}{" "}
+                      {post.date.toLocaleDateString("pt-BR")}{" "}
                     </time>
                   </Avatar.Description>
                 </Avatar.Content>

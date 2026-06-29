@@ -1,22 +1,20 @@
+'use client'
+
 import { Search } from "@/components/search";
 import { PostCard } from "./components/post-card";
 import { PostGridCard } from "./components/post-grid-card";
 
 import { Post } from "content-collections";
-import { useRouter } from "next/router";
-
-export type SerializedPost = Omit<Post, "date"> & {
-  date: string;
-}
+import { useSearchParams } from "next/navigation";
 
 export type BlogListProps = {
-  posts: SerializedPost[]
+  posts: Post[]
 }
 
 export function BlogList({ posts }: BlogListProps) {
 
-  const router = useRouter()
-  const query = router.query.q as string
+  const searchParams = useSearchParams()
+  const query = searchParams?.get('q') ?? ''
 
   const postList = query ? posts.filter((post) => post.title.toLowerCase()?.includes(query.toLowerCase())) : posts
 
@@ -43,8 +41,7 @@ export function BlogList({ posts }: BlogListProps) {
             key={post.slug}
             title={post.title}
             summary={post.summary}
-            date={new Date(post.date).toLocaleDateString("pt-BR")
-            }
+            date={ post.date.toLocaleDateString("pt-BR") }
             slug={post.slug}
             image={post.image}
             author={{ name: post.author.name, avatar: post.author.avatar }}
